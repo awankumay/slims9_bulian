@@ -65,7 +65,7 @@ $plugins = Plugins::getInstance();
 // use httpOnly for cookie
 @ini_set( 'session.cookie_httponly', true );
 @ini_set( 'session.use_only_cookies', true );
-@ini_set( 'session.cookie_secure', false );
+// session.cookie_secure follows php.ini (entrypoint.sh sets it when FORCE_HTTPS=1).
 
 // check if safe mode is on
 if ((bool) ini_get('safe_mode')) {

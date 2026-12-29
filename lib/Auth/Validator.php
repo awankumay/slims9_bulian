@@ -246,7 +246,7 @@ class Validator
                 'expires' => $expired_seconds,
                 'path' => SWB,
                 'domain' => '',
-                'secure' => false,
+                'secure' => filter_var(ini_get('session.cookie_secure'), FILTER_VALIDATE_BOOLEAN),
                 'httponly' => true,
                 'samesite' => 'Lax',
             ]);
@@ -254,7 +254,7 @@ class Validator
                 'expires' => $expired_seconds,
                 'path' => AWB,
                 'domain' => '',
-                'secure' => false,
+                'secure' => filter_var(ini_get('session.cookie_secure'), FILTER_VALIDATE_BOOLEAN),
                 'httponly' => true,
                 'samesite' => 'Lax',
             ]);
@@ -320,7 +320,7 @@ class Validator
             'expires' => time()-86400,
             'path' => $path,
             'domain' => '',
-            'secure' => false,
+            'secure' => filter_var(ini_get('session.cookie_secure'), FILTER_VALIDATE_BOOLEAN),
             'httponly' => true,
             'samesite' => 'Lax',
         ]);
