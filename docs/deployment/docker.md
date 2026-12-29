@@ -78,7 +78,7 @@ Service `cloudflared` ada di profile `tunnel` dan tidak jalan tanpa `--profile t
 
 IP pengunjung: Apache (`mod_remoteip`) mengambil IP asli dari header `CF-Connecting-IP`, tetapi hanya jika request datang dari `TUNNEL_PROXY_IP`. Header yang sama dari sumber lain, termasuk lewat port `HTTP_PORT`, diabaikan. Tanpa ini semua pengunjung tercatat dengan IP `cloudflared`, dan rate limit visitor counter berlaku untuk semua orang sekaligus.
 
-Jika sesi login harus hanya lewat HTTPS, tambahkan `session.cookie_secure = 1` di `docker/php/zz-slims.ini`. Akses langsung lewat `http://127.0.0.1:8881` setelah itu tidak bisa login.
+Dengan `FORCE_HTTPS=1`, entrypoint juga memasang `session.cookie_secure = 1`, sehingga cookie sesi dan `remember_me` hanya dikirim lewat HTTPS. Akibatnya login langsung lewat `http://127.0.0.1:8881` tidak bisa; login lewat domain.
 
 ## Menyiapkan server production
 

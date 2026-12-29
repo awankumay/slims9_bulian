@@ -66,6 +66,10 @@ case "${FORCE_HTTPS}" in
     1|true)
         printf "<?php\nreturn ['base' => '', 'force_https' => true];\n" > "$CONFIG_DIR/url.php"
         echo "Configuration written: config/url.php (force_https)"
+        # Session and remember_me cookies only over HTTPS. Logging in directly over
+        # http://127.0.0.1:8881 stops working; log in through the domain.
+        echo "session.cookie_secure = 1" > /usr/local/etc/php/conf.d/zz-https.ini
+        echo "Configuration written: php conf.d/zz-https.ini (session.cookie_secure)"
         ;;
 esac
 
